@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Discover Lesotho</title>
+    
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --nav-bg: #1b4332; 
+            --nav-text: #ffffff;
+            --card-bg: #ffffff;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --accent-color: #d4a373; 
+            --input-bg: #f9f9f9;
+            --input-border: #dddddd;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --nav-bg: #0b1a14;
+            --nav-text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --input-bg: #2a2a2a;
+            --input-border: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .page-header {
+            background-color: var(--nav-bg);
+            padding-bottom: 60px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: transparent;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        #dark-mode-toggle {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        #dark-mode-toggle:hover {
+            background: white;
+            color: #333;
+        }
+
+        .header-title {
+            font-size: 3rem;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr; 
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .row .form-group {
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 14px 20px;
+            border-radius: 6px;
+            border: none;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #b5835a;
+        }
+
+        .cost-box {
+            background-color: var(--nav-bg);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 40px; 
+        }
+
+        .cost-box h2 {
+            color: white;
+            border-bottom: 2px solid var(--accent-color);
+            margin-bottom: 25px;
+        }
+
+        .cost-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .cost-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cost-list li span:last-child {
+            font-weight: 600;
+        }
+
+        .total-cost {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--nav-bg);
+            color: white;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr; 
+            }
+            .cost-box {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .header-title { font-size: 2.2rem; }
+            .row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <nav>
+            <a href="#" class="nav-logo">Discover Lesotho</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><button id="dark-mode-toggle">Dark Mode</button></li>
+            </ul>
+        </nav>
+        
+        <h1 class="header-title">Get in Touch</h1>
+        <p class="header-subtitle">Plan your trip to the Kingdom in the Sky. Fill out the form and we'll help you build your itinerary.</p>
+    </header>
+
+    <div class="container">
+        <div class="contact-grid">
+
+            <div class="card">
+                <h2>Plan Your Visit</h2>
+                <form action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="What is your enquiry about?">
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <input type="number" id="guests" class="form-control" value="1" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="place">Place to Visit</label>
+                            <select id="place" class="form-control">
+                                <option value="">Choose a Place...</option>
+                                <option value="maseru">Maseru</option>
+                                <option value="semonkong">Semonkong (Maletsunyane Falls)</option>
+                                <option value="katse">Katse Dam</option>
+                                <option value="thaba-bosiu">Thaba Bosiu</option>
+                                <option value="afriski">Afriski Mountain Resort</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accommodation">Accommodation Type</label>
+                        <select id="accommodation" class="form-control">
+                            <option value="">Choose accommodation...</option>
+                            <option value="lodge">Mountain Lodge</option>
+                            <option value="guesthouse">Guesthouse</option>
+                            <option value="homestay">Village Homestay</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn">Send Enquiry</button>
+                </form>
+            </div>
+
+            <div class="cost-box">
+                <h2>Your Estimated Cost</h2>
+                <ul class="cost-list">
+                    <li><span>Entry fees</span> <span>M 0.00</span></li>
+                    <li><span>Accommodation</span> <span>M 0.00</span></li>
+                    <li><span>Subtotal</span> <span>M 0.00</span></li>
+                    <li><span>Tax/Fees</span> <span>M 0.00</span></li>
+                    <li><span>Per person</span> <span>M 0.00</span></li>
+                </ul>
+                
+                <div class="total-cost">
+                    <span>Total Est:</span>
+                    <span>M 0.00</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.85rem; color: #aaa; text-align: center;">
+                    *Final pricing will be confirmed upon booking.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright &copy; 2026 Discover Lesotho</p>
+    </footer>
+
+    <script>
+        const toggleButton = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        toggleButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            toggleButton.textContent = body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+        });
+    </script>
+
+</body>
+</html>

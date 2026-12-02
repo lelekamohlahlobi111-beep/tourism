@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Lesotho | Discover Lesotho</title>
+    
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --nav-bg: #1b4332;
+            --nav-text: #ffffff;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --accent-color: #d4a373;
+            --table-border: #e0e0e0;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --nav-bg: #0b1a14;
+            --nav-text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            --table-border: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+        }
+
+        .hero-header {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('sky.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding-bottom: 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        #dark-mode-toggle {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        #dark-mode-toggle:hover {
+            background: white;
+            color: #333;
+        }
+
+        .hero-text {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .about-intro {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .about-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .about-intro p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .who-we-are {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 50px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .attraction-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            transition: transform 0.3s;
+            border-top: 4px solid var(--nav-bg);
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .attraction-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+
+        .attraction-location {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        body.dark-mode .attraction-location {
+            color: #aaa;
+        }
+
+        .attraction-activities {
+            list-style-type: disc;
+            margin-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .mission-section {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .mission-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .mission-section a {
+            color: var(--accent-color);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .mission-section a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--nav-bg);
+            color: white;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-text h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-header">
+        <nav>
+            <a href="#" class="nav-logo">Discover Lesotho</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="dark-mode-toggle">Dark Mode</button></li>
+            </ul>
+        </nav>
+        
+        <div class="hero-text">
+            <h1>Welcome to Lesotho</h1>
+            <p>A small mountain kingdom with big landscapes, warm people, and a living culture.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <div class="about-intro">
+            <h2>About Lesotho</h2>
+            <p>Here is what makes it worth the journey. We bring together the places to see, the things to do, and the practical details you need before you arrive.</p>
+        </div>
+
+        <div class="who-we-are">
+            <h2>Who We Are</h2>
+            <p style="margin-top: 10px;">Discover Lesotho is a travel guide built to help visitors plan a trip to the Kingdom of Lesotho. Our goal is simple: make it easy to find honest, local information and to book the experiences that fit your trip.</p>
+        </div>
+
+        <h2 class="section-heading">Top Tourist Attractions</h2>
+        
+        <div class="attractions-grid">
+            
+            <div class="attraction-card">
+                <h3>Maletsunyane Water Falls</h3>
+                <div class="attraction-location"> Semonkong</div>
+                <ul class="attraction-activities">
+                    <li>Pony Trekking</li>
+                    <li>Gorge Hiking</li>
+                    <li>Fly Fishing</li>
+                    <li>Scenic Photography</li>
+                </ul>
+            </div>
+
+            <div class="attraction-card">
+                <h3>Thaba-Bosiu National Monument</h3>
+                <div class="attraction-location"> Maseru</div>
+                <ul class="attraction-activities">
+                    <li>Cultural Village Tours</li>
+                    <li>King Moshoeshoe's Historical mountain fortress</li>
+                    <li>Learning about Basotho Heritage</li>
+                </ul>
+            </div>
+
+            <div class="attraction-card">
+                <h3>Katse Dam</h3>
+                <div class="attraction-location"> Lesotho Highlands</div>
+                <ul class="attraction-activities">
+                    <li>Dam wall tours</li>
+                    <li>Alpine botanical garden walks</li>
+                    <li>Scenic boat & water views</li>
+                </ul>
+            </div>
+
+            <div class="attraction-card">
+                <h3>Ha Kome Caves Dwellings</h3>
+                <div class="attraction-location"> Berea District</div>
+                <ul class="attraction-activities">
+                    <li>Guided cave village tours</li>
+                    <li>Learning about historical underground-built homes</li>
+                    <li>Viewing local rock paintings</li>
+                </ul>
+            </div>
+
+            <div class="attraction-card">
+                <h3>Ts'ehlanyane National Park</h3>
+                <div class="attraction-location"> Northern Highlands Mountains</div>
+                <ul class="attraction-activities">
+                    <li>Nature walks & Wildlife/bird spotting</li>
+                    <li>Swimming in natural rock pools</li>
+                    <li>Berg bamboo forest hiking</li>
+                </ul>
+            </div>
+
+            <div class="attraction-card">
+                <h3>Afriski Mountain Resort</h3>
+                <div class="attraction-location"> Mahlasela Pass, Maluti Mountains</div>
+                <ul class="attraction-activities">
+                    <li>Skiing and snowboarding (Seasonal June-August)</li>
+                    <li>Mountain biking & hiking</li>
+                    <li>Winterfest music fest</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="mission-section">
+            <h2>Our Mission</h2>
+            <p style="margin-bottom: 20px;">We want travellers to experience Lesotho in a way that benefits the people who live here. We work with local guides, family-run lodges, and community craft makers, so that tourism income stays in the community.</p>
+            <p>Questions about planning a trip? <a href="contact.html">Get in touch</a> and we will point you in the right direction.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Copyright &copy; 2026 Discover Lesotho</p>
+    </footer>
+
+    <script>
+        const toggleButton = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        toggleButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            toggleButton.textContent = body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+        });
+    </script>
+
+</body>
+</html>

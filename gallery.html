@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Discover Lesotho</title>
+
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --nav-bg: #1b4332; 
+            --nav-text: #ffffff;
+            --card-bg: #ffffff;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --accent-color: #d4a373; 
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --nav-bg: #0b1a14;
+            --nav-text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .page-header {
+            background-color: var(--nav-bg);
+            padding-bottom: 60px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: transparent;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        #dark-mode-toggle {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        #dark-mode-toggle:hover {
+            background: white;
+            color: #333;
+        }
+
+        .header-title {
+            font-size: 3rem;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            padding: 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+            color: var(--text-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--nav-bg);
+            color: white;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .header-title { font-size: 2.2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <nav>
+            <a href="#" class="nav-logo">Discover Lesotho</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="dark-mode-toggle">Dark Mode</button></li>
+            </ul>
+        </nav>
+        
+        <h1 class="header-title">Photo Gallery</h1>
+        <p class="header-subtitle">Explore the breathtaking landscapes, rich history, and beautiful sights of Lesotho.</p>
+    </header>
+
+    <div class="container">
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+                <!-- Note: Replace these src links with your actual local image paths (e.g., src="images/katse.jpg") -->
+                <img src="meander.jpg" alt="Katse Dam Landscape">
+                <div class="gallery-caption">
+                    Part of one of the largest rivers in Lesotho, the Katse Dam.
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="moshoeshoe.jpg" alt="Statue of King Moshoeshoe I">
+                <div class="gallery-caption">
+                    The statue of one of the greatest Kings of Lesotho, King Moshoeshoe I.
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="nature.jpg" alt="Green Mountains of Lesotho">
+                <div class="gallery-caption">
+                    The beautiful rolling mountains of Lesotho located in the highlands.
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="snow.jpg" alt="Snowy Mountains">
+                <div class="gallery-caption">
+                    The majestic snowy mountains of Lesotho in winter.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright &copy; 2026 Discover Lesotho</p>
+    </footer>
+
+    <script>
+        const toggleButton = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        toggleButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            toggleButton.textContent = body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+        });
+    </script>
+
+</body>
+</html>

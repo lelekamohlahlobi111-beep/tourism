@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Discover Lesotho</title>
+    <!-- Importing modern fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --nav-bg: #1b4332; 
+            --nav-text: #ffffff;
+            --card-bg: #ffffff;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --accent-color: #d4a373;
+            --accent-hover: #b5835a;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --nav-bg: #0b1a14;
+            --nav-text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .page-header {
+            background-color: var(--nav-bg);
+            padding-bottom: 60px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: transparent;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        #dark-mode-toggle {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        #dark-mode-toggle:hover {
+            background: white;
+            color: #333;
+        }
+
+        .header-title {
+            font-size: 3rem;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .service-card p {
+            margin-bottom: 20px;
+            flex-grow: 1;
+            font-size: 1rem;
+        }
+
+        .price-tag {
+            display: block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--nav-bg);
+            margin-bottom: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+        }
+
+        body.dark-mode .price-tag {
+            color: var(--accent-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--nav-bg);
+            color: white;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .header-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <nav>
+            <a href="#" class="nav-logo">Discover Lesotho</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="dark-mode-toggle">Dark Mode</button></li>
+            </ul>
+        </nav>
+        
+        <h1 class="header-title">Our Services</h1>
+        <p class="header-subtitle">Everything you need for an unforgettable trip to the Kingdom in the Sky.</p>
+    </header>
+
+    <div class="container">
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h2>Guided Tours</h2>
+                <p>Half-day and full-day tours of Maseru, Thaba Bosiu, and the Maletsunyane Falls with a licensed local guide.</p>
+                <span class="price-tag">From M450 per person</span>
+                <a href="contact.html" class="btn">Book a Tour</a>
+            </div>
+
+            <div class="service-card">
+                <h2>Pony Trekking</h2>
+                <p>Ride the traditional Basotho pony through mountain villages and valleys. Options run from two hours to multi-day treks.</p>
+                <span class="price-tag">From M600 per person</span>
+                <a href="contact.html" class="btn">Book a Trek</a>
+            </div>
+
+            <div class="service-card">
+                <h2>Hiking & Adventure</h2>
+                <p>Guided hikes, abseiling at Maletsunyane Falls, and winter skiing at Afriski for those who want a challenge.</p>
+                <span class="price-tag">From M500 per person</span>
+                <a href="contact.html" class="btn">Plan an Adventure</a>
+            </div>
+
+            <div class="service-card">
+                <h2>Accommodation</h2>
+                <p>Mountain lodges, guesthouses, and village homestays, all checked for comfort and run by local hosts.</p>
+                <span class="price-tag">From M350 per night</span>
+                <a href="contact.html" class="btn">Find a Place to Stay</a>
+            </div>
+
+            <div class="service-card">
+                <h2>Cultural Experiences</h2>
+                <p>Visit a village, learn traditional crafts, taste Basotho food, and hear the history of the kingdom from the people who live it.</p>
+                <span class="price-tag">From M300 per person</span>
+                <a href="contact.html" class="btn">Book an Experience</a>
+            </div>
+
+            <div class="service-card">
+                <h2>Transport & Trip Planning</h2>
+                <p>Airport pickups, 4x4 hire with a driver, and custom itineraries, so you spend less time planning and more time exploring.</p>
+                <span class="price-tag">Quote on request</span>
+                <a href="contact.html" class="btn">Request a Quote</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright &copy; 2026 Discover Lesotho</p>
+    </footer>
+
+    <script>
+        const toggleButton = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        toggleButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            toggleButton.textContent = body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+        });
+    </script>
+
+</body>
+</html>
